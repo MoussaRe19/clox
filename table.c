@@ -65,7 +65,7 @@ static void adjustCapacity(Table *table, int capacity) {
         if(entry->key == NULL) continue;
 
         Entry *dest = findEntry(entries, capacity, entry->key); 
-        dest->key = entries->key; 
+        dest->key = entry->key;
         dest->value = entry->value;
         table->count++;
     }
