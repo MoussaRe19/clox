@@ -1,0 +1,24 @@
+--- Test 1: Simple Nested Capture and Reassignment ---
+Count: 6
+Final captured count (after inc): 6
+
+Count: 7
+Final captured count (after 2nd inc): 7
+
+--- Test 2: Independent Closure Instances ---
+Count: 8
+Another count: 101
+Count: 9
+First counter's final state: 9
+
+Second counter's final state: 101
+
+--- Test 3: Closures within a Loop ---
+Loop func (loopVar=0
+) captured: 0
+
+Loop func (loopVar=1) captured: 1000
+
+Loop func (loopVar=2) captured: 2000
+
+--- Final Results ---
