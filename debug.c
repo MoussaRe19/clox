@@ -42,7 +42,7 @@ static int invokeInstruction(const char *name, Chunk *chunk, int offset) {
     uint8_t argCount = chunk->code[offset + 2];
     printf("%-16s (%d args) %4d '", name, argCount, constant);
     printValue(chunk->constants.values[constant]);
-    printf("\n");
+    printf("'\n");
     return offset + 3;
 }
 
@@ -84,6 +84,8 @@ int disassembleInstruction(Chunk *chunk, int offset) {
         return constantInstruction("OP_GET_PROPERTY", chunk, offset);
     case OP_SET_PROPERTY:
         return constantInstruction("OP_SET_PROPERTY", chunk, offset);
+    case OP_GET_SUPER:
+        return constantInstruction("OP_GET_SUPER", chunk, offset);
     case OP_EQUAL:
         return simpleInstruction("OP_EQUAL", offset); 
     case OP_GREATER:
@@ -114,6 +116,8 @@ int disassembleInstruction(Chunk *chunk, int offset) {
         return byteInstruction("OP_CALL", chunk, offset);
     case OP_INVOKE:
         return invokeInstruction("OP_INVOKE", chunk, offset);
+    case OP_SUPER_INVOKE:
+        return invokeInstruction("OP_SUPER_INVOKE", chunk, offset);
     case OP_CLOSURE: {
         offset++; 
         uint8_t constant = chunk->code[offset++];
@@ -136,6 +140,8 @@ int disassembleInstruction(Chunk *chunk, int offset) {
         return simpleInstruction("OP_RETURN", offset);
     case OP_CLASS:
         return constantInstruction("OP_CLASS", chunk, offset);
+    case OP_INHERIT:
+        return simpleInstruction("OP_INHERIT", offset);
     case OP_METHOD:
         return constantInstruction("OP_METHOD", chunk, offset);
     default:
